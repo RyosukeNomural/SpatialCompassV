@@ -48,7 +48,7 @@ def compute_gene_uniformity(
     selected_genes: Sequence[str],
     polar_counts_list: Sequence[np.ndarray],
     dist_bins: Mapping[str, int],
-    n_ref: float = 24,
+    n_ref: float = 12,
 ) -> pd.DataFrame:
     """
     Per-gene, per-distance-bin uniformity score, from polar histograms
@@ -78,7 +78,7 @@ def compute_gene_uniformity(
         ``scomv.tumor_solid.compute_uniformity``.
     n_ref : float
         Reference "expressing grid square" count for the confidence
-        factor ``1 - exp(-n_bin / n_ref)``.
+        factor ``1 - exp(-n_bin / n_ref)`` (24 before scomv 0.1.8).
 
     Returns
     -------

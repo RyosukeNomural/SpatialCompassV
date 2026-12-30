@@ -629,7 +629,7 @@ def compute_uniformity(
     solid_results: Mapping[str, Mapping[int, Tuple[np.ndarray, int]]],
     cell_types: Sequence[str],
     dist_bins: Mapping[str, int],
-    n_ref: float = 12,
+    n_ref: float = 6,
     angle_bins_deg: Optional[np.ndarray] = None,
 ) -> Tuple[Dict[str, pd.DataFrame], Dict[str, pd.DataFrame]]:
     """
@@ -656,7 +656,7 @@ def compute_uniformity(
         dicts) to the row index into ``A_counts`` along the radius axis.
     n_ref : float
         Reference cell count for the confidence factor
-        ``1 - exp(-n_bin / n_ref)``.
+        ``1 - exp(-n_bin / n_ref)`` (12 before scomv 0.1.8).
     angle_bins_deg : np.ndarray or None
         Angle bin edges (degrees) matching the columns of ``A_counts``.
         Defaults to ``np.arange(-180, 181, 30)`` — must match whatever was
@@ -1413,7 +1413,7 @@ def compute_gene_uniformity(
     solid_ids: Union[int, Sequence[int]],
     dist_bins: Mapping[str, int],
     genes: Optional[Sequence[str]] = None,
-    n_ref: float = 24,
+    n_ref: float = 12,
     n_scale: float = 1.0,
     bin_size: int = 10,
     margin_bins: int = 15,
@@ -1445,7 +1445,8 @@ def compute_gene_uniformity(
     n_ref : float
         Reference cell count for the confidence factor (same formula as
         :func:`compute_uniformity`, ``1 - exp(-n_bin / n_ref)``). Defaults
-        to 24 here (vs. 12 for cell-type-level :func:`compute_uniformity`)
+        to 12 here (vs. 6 for cell-type-level :func:`compute_uniformity`;
+        24 and 12 before scomv 0.1.8)
         — gene-level counts run lower, so a higher reference count is used
         for full confidence.
     n_scale : float
@@ -1545,7 +1546,7 @@ def compute_gene_uniformity_pair(
     solid_ids_b: Union[int, Sequence[int]],
     dist_bins: Mapping[str, int],
     genes: Optional[Sequence[str]] = None,
-    n_ref: float = 24,
+    n_ref: float = 12,
     correct_expression: bool = True,
     bin_size: int = 10,
     margin_bins: int = 15,

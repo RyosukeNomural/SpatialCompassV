@@ -54,7 +54,7 @@ def _solid_ids(solid, solid_ids):
 
 def solid_gene_uniformity(grid, solid, genes: Sequence[str], *, solid_ids: Optional[Sequence[int]] = None,
                           dist_bins: Optional[Mapping[str, int]] = None, bin_weights: Optional[Mapping[str, float]] = None,
-                          n_ref: float = 24, size_factor: bool = True, bin_size: int = 10, margin_bins: int = 15,
+                          n_ref: float = 12, size_factor: bool = True, bin_size: int = 10, margin_bins: int = 15,
                           mask_other_solids: bool = False, return_bins: bool = False, verbose: bool = True):
     """Distance-weighted uniformity of ``genes`` around every solid (solids x genes).
 
@@ -132,7 +132,7 @@ def solid_gene_uniformity(grid, solid, genes: Sequence[str], *, solid_ids: Optio
 def solid_cell_uniformity(grid, solid, cell_df: pd.DataFrame, cell_types: Sequence[str], *,
                           cluster_col: str = "Cluster", solid_ids: Optional[Sequence[int]] = None,
                           dist_bins: Optional[Mapping[str, int]] = None, bin_weights: Optional[Mapping[str, float]] = None,
-                          n_ref: float = 12, min_cells: int = 5, bin_size: int = 10, margin_bins: int = 15,
+                          n_ref: float = 6, min_cells: int = 5, bin_size: int = 10, margin_bins: int = 15,
                           mask_other_solids: bool = False) -> pd.DataFrame:
     """Distance-weighted uniformity of the selected cell types around every solid (solids x cell types).
 

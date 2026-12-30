@@ -59,3 +59,16 @@ def test_pgi_reference_gene():
     t = res.table
     assert t.loc["REF", "PGI"] < 0 < t.loc["G0", "PGI"]          # G0 sits where REF is absent
     assert t.loc["G0", "rho_REF"] < 0
+
+
+def test_default_n_ref():
+    """Default reference counts of the uniformity confidence factor: 12 for genes, 6 for cells."""
+    import inspect
+    from scomv import gene_clustering, gene_module, solid_clustering, tumor_solid
+    default = lambda f: inspect.signature(f).parameters["n_ref"].default
+    for f in (gene_module.compute_gene_uniformity, tumor_solid.compute_gene_uniformity,
+              tumor_solid.compute_gene_uniformity_pair, gene_clustering.compute_gene_features,
+              solid_clustering.solid_gene_uniformity):
+        assert default(f) == 12
+    for f in (tumor_solid.compute_uniformity, solid_clustering.solid_cell_uniformity):
+        assert default(f) == 6

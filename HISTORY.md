@@ -1,5 +1,20 @@
 # History
 
+## 0.1.8 (2026-12-30)
+
+### Changed
+
+* **Uniformity: lower default `n_ref`.** The reference count of the confidence
+  factor `1 - exp(-n / n_ref)` is now **12 for genes** (was 24:
+  `compute_gene_uniformity`, `compute_gene_uniformity_pair`,
+  `compute_gene_features`, `solid_gene_uniformity`) and **6 for cells** (was 12:
+  `compute_uniformity`, `solid_cell_uniformity`), so that the score depends less
+  on the number of cells / expressing grid squares and more on how evenly they
+  surround the tumor. Uniformity values are higher than in 0.1.7 wherever a
+  distance bin holds few cells, and clusters that use uniformity can change. To
+  reproduce results of 0.1.7 or earlier, pass `n_ref=24` (genes) and `n_ref=12`
+  (cells).
+
 ## 0.1.7 (2026-11-23)
 
 ### New

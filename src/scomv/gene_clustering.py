@@ -48,7 +48,7 @@ def default_distance_bins(radius_bins, d_from: float = 10, d_to: float = 100, st
 
 
 def compute_gene_features(pipe, *, dist_bins: Optional[Mapping[str, int]] = None,
-                          bin_weights: Optional[Mapping[str, float]] = None, n_ref: float = 24,
+                          bin_weights: Optional[Mapping[str, float]] = None, n_ref: float = 12,
                           n_pc: int = 2) -> pd.DataFrame:
     """Per gene: PCoA coordinates (``PC1``.. ``PC{n_pc}``), distance-weighted ``uniformity`` (10-100 µm) and the
     inside/outside density ratio ``A``. ``pipe``: a run ``SCOMVPipeline``."""

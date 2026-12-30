@@ -1,7 +1,7 @@
 SpatialCompassV (SCOMV)
 ========================
 
-.. image:: https://img.shields.io/pypi/v/scomv.svg?v=0.1.7
+.. image:: https://img.shields.io/pypi/v/scomv.svg?v=0.1.8
    :target: https://pypi.org/project/scomv/
    :alt: PyPI version
 
